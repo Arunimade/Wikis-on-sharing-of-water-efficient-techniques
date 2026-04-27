@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AquaWiki — Water Efficiency Methods</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  /* ============ VARIABLES ============ */
+  :root {
+    --bg:        #F4F1EC;
+    --bg2:       #EDE8DF;
+    --surface:   #FDFAF5;
+    --border:    #DDD7CC;
+    --text:      #2C2A27;
+    --muted:     #7A766E;
+    --accent:    #3E8A6E;
+    --accent2:   #C4853A;
+    --shadow:    rgba(60,50,30,.10);
+    --radius:    14px;
+    --card-h:    260px;
+  }
+
+  /* ============ RESET ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ============ NOISE TEXTURE OVERLAY ============ */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(244,241,236,.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: .6rem;
+    font-family: 'Lora', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-drop {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border-radius: 50% 50% 50% 10% / 50% 50% 10% 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .9rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .header-right { display: flex; align-items: center; gap: 1rem; }
+
+  #global-search {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: .45rem 1.1rem;
+    font-size: .9rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    width: 240px;
+    outline: none;
+    transition: border .2s, box-shadow .2s;
+  }
+  #global-search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(62,138,110,.12);
+  }
+
+  .count-badge {
+    font-size: .8rem;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 5rem 2rem 3.5rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-circles {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .hero-bg-circles span {
+    position: absolute;
+    border-radius: 50%;
+    opacity: .07;
+    background: var(--accent);
+  }
+  .hero-bg-circles span:nth-child(1) { width: 500px; height: 500px; top: -200px; left: -100px; }
+  .hero-bg-circles span:nth-child(2) { width: 300px; height: 300px; bottom: -80px; right: 5%; background: var(--accent2); opacity: .06; }
+  .hero-bg-circles span:nth-child(3) { width: 180px; height: 180px; top: 40px; right: 25%; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: .8rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(62,138,110,.10);
+    padding: .3rem .85rem;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.2;
+    color: var(--text);
+    max-width: 680px;
+    margin: 0 auto .9rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    max-width: 540px;
+    margin: 0 auto 2rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .n {
+    font-family: 'Lora', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .hero-stat .l {
+    font-size: .78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-top: .25rem;
+  }
+
+  /* ============ FILTER BAR ============ */
+  .filter-bar {
+    position: sticky; top: 64px; z-index: 90;
+    background: rgba(244,241,236,.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: .7rem 2rem;
+    display: flex; align-items: center; gap: .6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+
+  .filter-label {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-right: .4rem;
+    flex-shrink: 0;
+  }
+
+  .pill {
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 20px;
+    padding: .35rem .9rem;
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: all .2s;
+    flex-shrink: 0;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); }
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  /* ============ MAIN LAYOUT ============ */
+  .main {
+    position: relative; z-index: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 5rem;
+  }
+
+  /* ============ NO RESULTS ============ */
+  .no-results {
+    text-align: center;
+    padding: 5rem 2rem;
+    display: none;
+  }
+  .no-results.show { display: block; }
+  .no-results .icon { font-size: 3rem; margin-bottom: 1rem; }
+  .no-results h3 { font-family: 'Lora', serif; color: var(--text); margin-bottom: .5rem; }
+  .no-results p { color: var(--muted); font-size: .95rem; }
+
+  /* ============ CATEGORY SECTION ============ */
+  .category-section {
+    margin-bottom: 3.5rem;
+  }
+  .category-section.hidden { display: none; }
+
+  .cat-header {
+    display: flex; align-items: center; gap: .9rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: .9rem;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+  .cat-header::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0;
+    height: 2px; width: 60px;
+    border-radius: 2px;
+    background: var(--cat-color, var(--accent));
+    transition: width .4s ease;
+  }
+  .category-section:hover .cat-header::after { width: 120px; }
+
+  .cat-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    background: color-mix(in srgb, var(--cat-color, var(--accent)) 14%, white);
+  }
+  .cat-title {
+    font-family: 'Lora', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+  .cat-count {
+    margin-left: auto;
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--cat-color, var(--accent));
+    background: color-mix(in srgb, var(--cat-color, var(--accent)) 12%, transparent);
+    padding: .25rem .7rem;
+    border-radius: 20px;
+  }
+
+  /* ============ CARD GRID ============ */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  /* ============ METHOD CARD ============ */
+  .method-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.4rem 1.1rem;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative;
+    overflow: hidden;
+    min-height: 160px;
+    display: flex; flex-direction: column;
+  }
+  .method-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--cat-color, var(--accent));
+    opacity: 0;
+    transition: opacity .2s;
+    border-radius: 2px 0 0 2px;
+  }
+  .method-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--shadow);
+    border-color: color-mix(in srgb, var(--cat-color, var(--accent)) 30%, var(--border));
+  }
+  .method-card:hover::before { opacity: 1; }
+  .method-card.hidden-card { display: none; }
+  .method-card.highlight {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(62,138,110,.2);
+  }
+
+  .card-num {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--cat-color, var(--accent));
+    text-transform: uppercase;
+    margin-bottom: .4rem;
+  }
+  .card-title {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: .6rem;
+  }
+  .card-desc {
+    font-size: .84rem;
+    color: var(--muted);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .card-tags {
+    display: flex; flex-wrap: wrap; gap: .35rem;
+    margin-top: .9rem;
+  }
+  .tag {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    padding: .18rem .55rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--cat-color, var(--accent)) 10%, transparent);
+    color: var(--cat-color, var(--accent));
+    text-transform: uppercase;
+  }
+
+  /* ============ MODAL ============ */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(44, 42, 39, .5);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 18px;
+    max-width: 520px; width: 100%;
+    padding: 2.2rem;
+    position: relative;
+    transform: translateY(20px) scale(.97);
+    transition: transform .25s;
+    box-shadow: 0 24px 60px rgba(0,0,0,.18);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-overlay.open .modal { transform: none; }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    transition: background .15s;
+  }
+  .modal-close:hover { background: var(--border); }
+
+  .modal-cat {
+    font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--modal-color, var(--accent));
+    margin-bottom: .5rem;
+  }
+  .modal-num { font-size: .8rem; color: var(--muted); margin-bottom: .4rem; }
+  .modal h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.45rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .modal-divider {
+    height: 1px; background: var(--border); margin: 1rem 0;
+  }
+  .modal-desc {
+    font-size: .95rem; color: var(--muted); line-height: 1.7;
+  }
+  .modal-tags { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+
+  /* ============ SCROLL TO TOP ============ */
+  #scrolltop {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(10px);
+    transition: opacity .25s, transform .25s;
+    box-shadow: 0 4px 16px rgba(62,138,110,.35);
+  }
+  #scrolltop.visible { opacity: 1; transform: none; }
+  #scrolltop:hover { background: #2d7059; }
+
+  /* ============ PROGRESS BAR ============ */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    height: 3px;
+    background: var(--accent);
+    width: 0%;
+    transition: width .1s linear;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  footer strong { color: var(--accent); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 640px) {
+    header { padding: 0 1rem; }
+    #global-search { width: 160px; }
+    .hero { padding: 3.5rem 1.2rem 2.5rem; }
+    .main { padding: 1.5rem 1.2rem 4rem; }
+    .filter-bar { padding: .6rem 1rem; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .category-section { animation: fadeUp .5s ease both; }
+  .category-section:nth-child(1) { animation-delay: .05s; }
+  .category-section:nth-child(2) { animation-delay: .10s; }
+  .category-section:nth-child(3) { animation-delay: .15s; }
+  .category-section:nth-child(4) { animation-delay: .20s; }
+  .category-section:nth-child(5) { animation-delay: .25s; }
+  .category-section:nth-child(6) { animation-delay: .30s; }
+  .category-section:nth-child(7) { animation-delay: .35s; }
+  .category-section:nth-child(8) { animation-delay: .40s; }
+  .category-section:nth-child(9) { animation-delay: .45s; }
+  .category-section:nth-child(10){ animation-delay: .50s; }
+
+  mark { background: rgba(196,165,64,.35); border-radius: 3px; padding: 0 2px; }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <span class="logo-drop">💧</span>
+    AquaWiki
+  </a>
+  <div class="header-right">
+    <input id="global-search" type="search" placeholder="Search 100 methods…" autocomplete="off"/>
+    <span class="count-badge" id="result-count">100 methods</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circles"><span></span><span></span><span></span></div>
+  <div class="hero-eyebrow">Open Knowledge Base</div>
+  <h1>Water Efficiency <em>Techniques</em> & Methods</h1>
+  <p class="hero-sub">A comprehensive wiki sharing 100 proven approaches to minimise water scarcity — from ancient traditions to cutting-edge technology.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="n" id="stat-methods">100</div><div class="l">Methods</div></div>
+    <div class="hero-stat"><div class="n">10</div><div class="l">Categories</div></div>
+    <div class="hero-stat"><div class="n">4B+</div><div class="l">People Affected by Scarcity</div></div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<nav class="filter-bar" id="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="pill active" data-cat="all">All</button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main" id="main-content">
+  <div class="no-results" id="no-results">
+    <div class="icon">🔍</div>
+    <h3>No methods found</h3>
+    <p>Try a different search term or clear your filters.</p>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div class="modal-cat" id="modal-cat"></div>
+    <div class="modal-num" id="modal-num"></div>
+    <h2 id="modal-title"></h2>
+    <div class="modal-divider"></div>
+    <p class="modal-desc" id="modal-desc"></p>
+    <div class="modal-tags" id="modal-tags"></div>
+  </div>
+</div>
+
+<!-- SCROLL TO TOP -->
+<button id="scrolltop" aria-label="Scroll to top">↑</button>
+
+<!-- FOOTER -->
+<footer>
+  <p>AquaWiki — <strong>100 Water Efficiency Methods</strong> for a Water-Secure World 🌍</p>
+  <p style="margin-top:.4rem; font-size:.78rem;">Data compiled from global research, traditional practices, and engineering standards. No APIs used.</p>
+</footer>
+
+<script>
+// ============================================================
+// DATA — Embedded (no API)
+// ============================================================
+const DATA = {"categories":[{"id":"harvesting","icon":"🌧️","title":"Rainwater Harvesting","color":"#4A90D9","methods":[{"id":1,"title":"Rooftop Rainwater Collection","desc":"Collect rain via gutters into storage tanks for household use, reducing mains water dependency by up to 40% in moderate rainfall regions.","tags":["household","low-cost"]},{"id":2,"title":"Rain Barrels & Cisterns","desc":"Simple barrel systems placed under downspouts store runoff for garden irrigation — a zero-cost retrofit for any home.","tags":["garden","DIY"]},{"id":3,"title":"Underground Rainwater Tanks","desc":"Buried polyethylene or concrete tanks store large volumes with minimal evaporation losses, ideal for arid and semi-arid climates.","tags":["large-scale","storage"]},{"id":4,"title":"Permeable Pavement Infiltration","desc":"Porous surfaces allow rain to percolate into the ground, recharging aquifers naturally while reducing urban flood risk.","tags":["urban","infrastructure"]},{"id":5,"title":"Green Roof Systems","desc":"Vegetated roof layers retain up to 75% of rainfall, reducing stormwater runoff and insulating buildings simultaneously.","tags":["urban","building"]},{"id":6,"title":"Fog Collection Nets","desc":"Mesh nets in arid highlands capture fog droplets yielding 200-1000 litres per net per day — no rain required.","tags":["arid","innovative"]},{"id":7,"title":"Contour Bunding / Earth Bunds","desc":"Low earthen ridges on slopes that slow runoff and allow infiltration into farmland, doubling soil moisture in dry years.","tags":["agriculture","rural"]},{"id":8,"title":"Check Dams","desc":"Small barriers in streams slow water flow, increasing soil moisture and groundwater recharge across entire sub-catchments.","tags":["watershed","rural"]},{"id":9,"title":"Johads (Traditional Ponds)","desc":"Ancient Indian earthen reservoirs that collect and store rainwater, reviving entire village water supplies in Rajasthan.","tags":["traditional","community"]},{"id":10,"title":"Kund (Stepped Wells)","desc":"Funnel-shaped underground cisterns common in Rajasthan that harvest rainwater across wide catchments into deep storage.","tags":["traditional","India"]}]},{"id":"irrigation","icon":"🌱","title":"Efficient Irrigation","color":"#5BAD6F","methods":[{"id":11,"title":"Drip Irrigation","desc":"Delivers water directly to plant roots via emitters, cutting water waste by 40-70% compared to flood or furrow irrigation.","tags":["agriculture","high-efficiency"]},{"id":12,"title":"Subsurface Drip Irrigation","desc":"Buried drip lines deliver water underground, eliminating surface evaporation and reducing weed germination entirely.","tags":["agriculture","advanced"]},{"id":13,"title":"Micro-Sprinklers","desc":"Low-volume sprinklers cover small areas with precision, ideal for orchards and nurseries where root zones vary.","tags":["horticulture","precision"]},{"id":14,"title":"Sprinkler Scheduling by ET","desc":"Adjust watering based on Evapotranspiration data from nearby weather stations to only replace what crops actually lose.","tags":["smart","data-driven"]},{"id":15,"title":"Surge Irrigation","desc":"Intermittent flooding in pulses improves water distribution uniformity along furrows by 25-30% over continuous flow.","tags":["agriculture","low-cost"]},{"id":16,"title":"Deficit Irrigation","desc":"Intentionally applying less than full crop water needs at non-critical growth stages saves water with minimal yield loss.","tags":["strategy","agri"]},{"id":17,"title":"Alternate Furrow Irrigation","desc":"Irrigating every other furrow reduces water application by 40-50% while maintaining acceptable crop yield outcomes.","tags":["agri","technique"]},{"id":18,"title":"Laser Land Levelling","desc":"GPS-guided graders create perfectly flat fields, ensuring uniform water distribution and eliminating tail-end water waste.","tags":["technology","agri"]},{"id":19,"title":"Night-Time Irrigation","desc":"Watering at night slashes evaporation losses by 15-25% compared to midday irrigation in hot climates.","tags":["timing","simple"]},{"id":20,"title":"Soil Moisture Sensors","desc":"IoT sensors measure soil water content at root depth and trigger irrigation only when plants actually need water.","tags":["smart","IoT"]}]},{"id":"reuse","icon":"♻️","title":"Water Reuse & Recycling","color":"#E07B3F","methods":[{"id":21,"title":"Greywater Recycling","desc":"Reuse sink, shower and laundry water for toilet flushing and garden irrigation, cutting household use by 30%.","tags":["household","reuse"]},{"id":22,"title":"Constructed Wetlands","desc":"Engineered marsh systems treat wastewater naturally using plants and microbes, producing reusable effluent with no chemicals.","tags":["nature-based","treatment"]},{"id":23,"title":"Aquifer Storage & Recovery (ASR)","desc":"Inject treated water underground during wet seasons and pump it back during droughts — seasonal water banking.","tags":["storage","groundwater"]},{"id":24,"title":"Wastewater Treatment & Reuse","desc":"Treat municipal sewage to tertiary level for irrigation, industrial, or even indirect potable reuse applications.","tags":["municipal","large-scale"]},{"id":25,"title":"Industrial Water Recycling","desc":"Closed-loop systems in factories reuse process water multiple times before disposal, achieving near-zero water discharge.","tags":["industry","zero-waste"]},{"id":26,"title":"Cooling Tower Recirculation","desc":"Recirculate cooling water in HVAC and power plants instead of once-through use, reducing water intake by 90%.","tags":["industry","energy"]},{"id":27,"title":"Car Wash Water Recycling","desc":"Reclaim and filter wash water on-site with settling tanks and biofilters, reducing consumption by 60-75%.","tags":["commercial","urban"]},{"id":28,"title":"Swimming Pool Water Reuse","desc":"Redirect backwash filter water and evaporative top-up water to landscaping rather than draining to sewer.","tags":["household","recreation"]},{"id":29,"title":"Indirect Potable Reuse (IPR)","desc":"Advanced purified wastewater is blended into drinking water reservoirs after extensive multi-barrier treatment.","tags":["advanced","urban"]},{"id":30,"title":"AC Condensate Recovery","desc":"Collect condensate dripping from air conditioner units — a surprising source of near-distilled water for plants.","tags":["building","easy"]}]},{"id":"conservation","icon":"🏠","title":"Household Conservation","color":"#9B6BB5","methods":[{"id":31,"title":"Low-Flow Showerheads","desc":"Replace standard 15 L/min showerheads with 6-8 L/min models to halve shower water use with no comfort loss.","tags":["household","retrofit"]},{"id":32,"title":"Dual-Flush Toilets","desc":"Choose 3L/6L flush options for liquid vs solid waste, saving 15,000-25,000 litres per person yearly.","tags":["household","plumbing"]},{"id":33,"title":"Faucet Aerators","desc":"Screw-on mesh devices mix air into water flow, maintaining perceived pressure while cutting volume by 40%.","tags":["household","cheap"]},{"id":34,"title":"Leak Detection & Repair","desc":"A 1mm drip wastes 3,000 litres per month — regular checks of taps, toilets and pipes are essential.","tags":["maintenance","critical"]},{"id":35,"title":"Rainwater-Fed Washing Machines","desc":"Connect rainwater storage tanks to laundry appliances for non-potable wash cycles using a simple pump kit.","tags":["household","system"]},{"id":36,"title":"Full-Load Washing Only","desc":"Run dishwashers and washing machines only when full — partial loads waste the same water as full ones.","tags":["behaviour","easy"]},{"id":37,"title":"Cold-Start Dishwasher Connection","desc":"Connect dishwashers to the hot water inlet to avoid wasting cold pipe water before the wash cycle begins.","tags":["plumbing","household"]},{"id":38,"title":"Shorter Shower Timer","desc":"A 4-minute shower uses 40L vs 10 minutes at 100L — a simple timer or playlist changes habits permanently.","tags":["behaviour","free"]},{"id":39,"title":"Bucket Shower Method","desc":"Use a 10-15L bucket instead of continuous shower flow — practised traditionally across Asia and Africa for generations.","tags":["traditional","behaviour"]},{"id":40,"title":"Toilet Tank Displacement","desc":"Place a filled plastic bottle in cistern to reduce flush volume by 1-2L without hardware change or cost.","tags":["DIY","zero-cost"]}]},{"id":"agriculture","icon":"🌾","title":"Agricultural Techniques","color":"#C4A840","methods":[{"id":41,"title":"Mulching","desc":"Apply straw, bark or plastic mulch around crops to reduce soil evaporation by 30-50% through season.","tags":["soil","simple"]},{"id":42,"title":"Conservation Tillage / No-Till","desc":"Minimise soil disturbance to retain moisture, organic matter and reduce irrigation needs by 20-30%.","tags":["soil","carbon"]},{"id":43,"title":"Crop Rotation","desc":"Alternate deep- and shallow-rooted crops to improve soil structure and water retention across seasons.","tags":["agri","soil-health"]},{"id":44,"title":"Cover Cropping","desc":"Plant legumes or grasses off-season to protect soil, fix nitrogen and retain moisture over winter.","tags":["soil","agri"]},{"id":45,"title":"Drought-Tolerant Varieties","desc":"Select crop cultivars bred specifically for water-use efficiency under low-rainfall conditions and heat stress.","tags":["seed","breeding"]},{"id":46,"title":"Agroforestry","desc":"Integrate trees with crops to reduce wind, shade soil, improve watershed function and increase rainfall infiltration.","tags":["system","biodiversity"]},{"id":47,"title":"Raised Bed Gardening","desc":"Contained beds concentrate water at the root zone and avoid compaction, reducing irrigation by up to 50%.","tags":["garden","urban"]},{"id":48,"title":"Terrace Farming","desc":"Step-cut hillside terraces slow runoff, allow infiltration, prevent erosion, and double effective rainfall use.","tags":["hillside","traditional"]},{"id":49,"title":"Micro-Catchment Harvesting","desc":"Small earthwork depressions channel runoff onto individual plants or trees in arid dryland farming systems.","tags":["arid","small-scale"]},{"id":50,"title":"Variable-Rate Irrigation (VRI)","desc":"Precision agriculture technology applies water differentially across a field based on mapped soil water-holding variability.","tags":["technology","precision"]}]},{"id":"urban","icon":"🏙️","title":"Urban Water Management","color":"#3AADAF","methods":[{"id":51,"title":"Sponge City Design","desc":"Urban planning philosophy combining green roofs, parks and permeable surfaces to absorb up to 80% of stormwater.","tags":["urban-planning","China"]},{"id":52,"title":"Bioswales","desc":"Vegetated drainage channels slow, filter and infiltrate stormwater runoff in streetscapes, removing 80%+ of pollutants.","tags":["urban","nature-based"]},{"id":53,"title":"Urban Wetland Restoration","desc":"Restore degraded wetlands within city boundaries to retain stormwater and recharge aquifers naturally.","tags":["restoration","biodiversity"]},{"id":54,"title":"Smart Water Metering","desc":"Digital meters transmit real-time consumption data, enabling rapid leak detection and personalised user feedback.","tags":["smart-city","data"]},{"id":55,"title":"Water Pressure Management","desc":"Reduce distribution pressure during low-demand periods to cut pipe leakage rates by 20-30% passively.","tags":["infrastructure","utility"]},{"id":56,"title":"Tiered Water Pricing","desc":"Charge progressively higher rates for higher consumption to incentivise conservation across all user segments.","tags":["policy","economics"]},{"id":57,"title":"Dual Plumbing Systems","desc":"Separate potable and non-potable supply pipes in buildings allow reclaimed water for toilets and irrigation.","tags":["building","infrastructure"]},{"id":58,"title":"Urban Food Forests","desc":"Layered edible landscapes retain stormwater, increase infiltration and produce food with minimal irrigation inputs.","tags":["urban","food"]},{"id":59,"title":"Rain Gardens","desc":"Shallow planted depressions that capture roof and road runoff, filtering pollutants before groundwater recharge.","tags":["garden","urban"]},{"id":60,"title":"Urban Forest Expansion","desc":"Tree canopy reduces surface temperature by 3-8°C, lowering ET demand and improving local water cycle function.","tags":["urban","climate"]}]},{"id":"industrial","icon":"🏭","title":"Industrial & Commercial","color":"#D95B5B","methods":[{"id":61,"title":"Water Audits","desc":"Systematic assessment of all water inputs and outputs to identify savings opportunities — the essential first step.","tags":["management","first-step"]},{"id":62,"title":"Dry Cooling Systems","desc":"Air-cooled industrial processes replace water-cooled ones, eliminating all cooling water use in dry climates.","tags":["industry","energy"]},{"id":63,"title":"Waterless Textile Dyeing (CO₂)","desc":"Supercritical CO₂ replaces water in fabric dyeing, saving 50 litres per kilogram of fabric processed.","tags":["textile","innovation"]},{"id":64,"title":"Closed-Loop Cooling Towers","desc":"Sealed circuits prevent evaporation losses, reducing makeup water needs by up to 90% vs open systems.","tags":["industry","closed-loop"]},{"id":65,"title":"Condensate Return Systems","desc":"Recover steam condensate in industrial boilers and return it as hot feedwater, saving energy and water.","tags":["industry","energy"]},{"id":66,"title":"High-Pressure Low-Volume Cleaning","desc":"High-pressure cleaners use 80% less water than conventional hoses while cleaning more effectively.","tags":["commercial","equipment"]},{"id":67,"title":"Waterless Urinals","desc":"Chemical or mechanical trap systems eliminate flush water entirely — saving 150,000 litres per urinal per year.","tags":["commercial","plumbing"]},{"id":68,"title":"Brewery Process Optimisation","desc":"Modern breweries achieve below 3 litres of water per litre of beer through closed-loop cleaning and heat recovery.","tags":["food-industry","benchmark"]},{"id":69,"title":"Membrane Bioreactors (MBR)","desc":"Combine biological treatment with ultrafiltration membranes for high-quality effluent directly suitable for reuse.","tags":["treatment","advanced"]},{"id":70,"title":"Zero Liquid Discharge (ZLD)","desc":"Industrial systems that recover 100% of wastewater, leaving only dry solid waste behind for disposal.","tags":["industry","advanced"]}]},{"id":"nature","icon":"🌿","title":"Nature-Based Solutions","color":"#6A9E5E","methods":[{"id":71,"title":"Watershed Restoration","desc":"Revegetate degraded catchments to restore natural water retention, baseflow and dry-season stream reliability.","tags":["ecosystem","large-scale"]},{"id":72,"title":"Mangrove & Riparian Planting","desc":"Coastal and riverbank vegetation stabilises banks, reduces evaporation, filters runoff and protects aquifers.","tags":["coastal","biodiversity"]},{"id":73,"title":"Beaver Dam Analogues","desc":"Mimic beaver dams in streams with posts and branches to raise water tables and create wetland habitat.","tags":["rewilding","innovative"]},{"id":74,"title":"Soil Carbon Enhancement","desc":"Increasing organic matter in soil by 1% allows each hectare to hold an additional 170,000 litres of water.","tags":["soil","carbon"]},{"id":75,"title":"Grassland Water Banking","desc":"Healthy native grasslands act as living sponges, absorbing rainfall slowly into deep aquifer systems.","tags":["grassland","infiltration"]},{"id":76,"title":"Indigenous Water Practices","desc":"Traditional practices like Australia's firestick farming and India's sacred groves maintained water cycles for millennia.","tags":["indigenous","traditional"]},{"id":77,"title":"Desert Dewpond Construction","desc":"Ancient saucer-shaped ponds insulated with chalk or straw condense overnight dew for livestock and crop water.","tags":["traditional","dew"]},{"id":78,"title":"Wadi Management","desc":"Manage ephemeral desert streambeds with small weirs to maximise infiltration during rare flood events.","tags":["arid","MENA"]},{"id":79,"title":"Old-Growth Forest Protection","desc":"Ancient forests whose deep root systems and thick litter layers store vast quantities of water for downstream users.","tags":["forest","restoration"]},{"id":80,"title":"Coastal Freshwater Injection Barriers","desc":"Inject reclaimed water along coastlines to create pressure barriers preventing saline intrusion into freshwater aquifers.","tags":["coastal","groundwater"]}]},{"id":"technology","icon":"⚙️","title":"Technology & Innovation","color":"#6B7FC4","methods":[{"id":81,"title":"Atmospheric Water Generation","desc":"Machines extract drinking water from humid air using refrigeration or desiccants — viable for off-grid communities.","tags":["technology","off-grid"]},{"id":82,"title":"Solar Desalination","desc":"Solar-powered reverse osmosis converts seawater to fresh water for coastal and island communities affordably.","tags":["energy","coastal"]},{"id":83,"title":"Nanofiltration Membranes","desc":"Advanced membranes remove contaminants at nanoscale, enabling cost-effective brackish groundwater treatment and reuse.","tags":["membrane","advanced"]},{"id":84,"title":"Forward Osmosis","desc":"Uses draw solution osmotic pressure rather than pump pressure — far more energy-efficient than reverse osmosis.","tags":["membrane","research"]},{"id":85,"title":"AI-Driven Demand Forecasting","desc":"Machine learning models predict daily water demand to optimise reservoir releases and minimise overflow waste.","tags":["AI","utility"]},{"id":86,"title":"Digital Twin Water Networks","desc":"Virtual models of city water systems simulate leaks and pressure scenarios in real time for rapid intervention.","tags":["digital","smart-city"]},{"id":87,"title":"Satellite Soil Moisture Monitoring","desc":"Remote sensing data guides irrigation scheduling at basin scale, removing the need for expensive ground sensors.","tags":["satellite","agri"]},{"id":88,"title":"Blockchain Water Rights Tracking","desc":"Transparent distributed ledgers for trading water entitlements reduce over-allocation in stressed river basins.","tags":["policy","blockchain"]},{"id":89,"title":"Acoustic Leak Detection","desc":"Ground microphones identify pipe leaks by their distinctive sound frequency without any excavation required.","tags":["infrastructure","sensor"]},{"id":90,"title":"Hydrogel Soil Additives","desc":"Super-absorbent polymer crystals mixed into soil hold 200-400 times their weight in water for plant uptake.","tags":["material","agri"]}]},{"id":"policy","icon":"📋","title":"Policy & Community","color":"#C47A8A","methods":[{"id":91,"title":"Water Footprint Labelling","desc":"Product labels showing embedded water use empower consumers to make informed, water-wise purchasing decisions.","tags":["awareness","consumer"]},{"id":92,"title":"Virtual Water Trade Strategy","desc":"Countries import water-intensive goods rather than grow them, effectively importing the embedded water and reducing local demand.","tags":["trade","global"]},{"id":93,"title":"Community Water Literacy Programs","desc":"School and community education on the water cycle, scarcity causes and conservation behaviours builds lasting culture change.","tags":["education","community"]},{"id":94,"title":"Water Sensitive Urban Design (WSUD)","desc":"Australian planning framework integrating water cycle management into every stage of urban development and redevelopment.","tags":["planning","Australia"]},{"id":95,"title":"Integrated Water Resource Management","desc":"Holistic governance framework coordinating water use across all sectors and users within a single catchment boundary.","tags":["governance","framework"]},{"id":96,"title":"Xeriscape Landscaping Ordinances","desc":"Municipal bylaws requiring drought-tolerant native planting in public and private spaces, reducing landscape irrigation by 60%.","tags":["policy","landscaping"]},{"id":97,"title":"Water Banks & Trading Markets","desc":"Formal markets allow water rights holders to sell unused allocations to highest-value users during scarcity periods.","tags":["economics","allocation"]},{"id":98,"title":"Green Infrastructure Incentives","desc":"Government rebates for households installing rainwater tanks, greywater systems or permeable paving accelerate adoption.","tags":["policy","incentive"]},{"id":99,"title":"Transboundary Water Agreements","desc":"International treaties governing shared rivers and lakes prevent upstream over-extraction and ensure downstream flows.","tags":["international","governance"]},{"id":100,"title":"Water-Sensitive School Gardens","desc":"Living school laboratories demonstrate mulching, composting, rainwater reuse and drip irrigation to the next generation.","tags":["education","youth"]}]}]};
+
+// ============================================================
+// STATE
+// ============================================================
+let activeCategory = 'all';
+let searchQuery = '';
+
+// ============================================================
+// BUILD UI
+// ============================================================
+function init() {
+  buildFilterPills();
+  renderAll();
+  bindEvents();
+}
+
+function buildFilterPills() {
+  const bar = document.getElementById('filter-bar');
+  DATA.categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.dataset.cat = cat.id;
+    btn.textContent = `${cat.icon} ${cat.title}`;
+    bar.appendChild(btn);
+  });
+}
+
+function renderAll() {
+  const main = document.getElementById('main-content');
+  // Remove old sections
+  main.querySelectorAll('.category-section').forEach(el => el.remove());
+
+  const noRes = document.getElementById('no-results');
+  const q = searchQuery.trim().toLowerCase();
+
+  let totalVisible = 0;
+
+  DATA.categories.forEach(cat => {
+    const filtered = cat.methods.filter(m => {
+      const catMatch = activeCategory === 'all' || activeCategory === cat.id;
+      const textMatch = !q ||
+        m.title.toLowerCase().includes(q) ||
+        m.desc.toLowerCase().includes(q) ||
+        m.tags.some(t => t.includes(q));
+      return catMatch && textMatch;
+    });
+
+    if (filtered.length === 0) return;
+    totalVisible += filtered.length;
+
+    const section = document.createElement('section');
+    section.className = 'category-section';
+    section.style.setProperty('--cat-color', cat.color);
+    section.id = `cat-${cat.id}`;
+
+    section.innerHTML = `
+      <div class="cat-header">
+        <div class="cat-icon">${cat.icon}</div>
+        <h2 class="cat-title">${cat.title}</h2>
+        <span class="cat-count">${filtered.length} method${filtered.length>1?'s':''}</span>
+      </div>
+      <div class="card-grid" id="grid-${cat.id}"></div>
+    `;
+    main.appendChild(section);
+
+    const grid = section.querySelector('.card-grid');
+    filtered.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'method-card';
+      card.dataset.id = m.id;
+      card.dataset.cat = cat.id;
+      card.style.setProperty('--cat-color', cat.color);
+
+      const highlightText = (text) => {
+        if (!q) return text;
+        return text.replace(new RegExp(`(${escapeReg(q)})`, 'gi'), '<mark>$1</mark>');
+      };
+
+      card.innerHTML = `
+        <div class="card-num">Method #${String(m.id).padStart(3,'0')}</div>
+        <div class="card-title">${highlightText(m.title)}</div>
+        <div class="card-desc">${highlightText(m.desc.substring(0, 110))}${m.desc.length>110?'…':''}</div>
+        <div class="card-tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      `;
+      card.addEventListener('click', () => openModal(m, cat));
+      grid.appendChild(card);
+    });
+  });
+
+  // Update count
+  document.getElementById('result-count').textContent =
+    totalVisible === 100 ? '100 methods' : `${totalVisible} result${totalVisible!==1?'s':''}`;
+
+  noRes.classList.toggle('show', totalVisible === 0);
+}
+
+function escapeReg(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(method, cat) {
+  const overlay = document.getElementById('modal-overlay');
+  document.getElementById('modal-cat').textContent = `${cat.icon} ${cat.title}`;
+  document.getElementById('modal-cat').style.setProperty('--modal-color', cat.color);
+  document.getElementById('modal-num').textContent = `Method #${String(method.id).padStart(3,'0')}`;
+  document.getElementById('modal-title').textContent = method.title;
+  document.getElementById('modal-desc').textContent = method.desc;
+  document.getElementById('modal-tags').innerHTML = method.tags.map(t =>
+    `<span class="tag" style="--cat-color:${cat.color}">${t}</span>`
+  ).join('');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ============================================================
+// EVENTS
+// ============================================================
+function bindEvents() {
+  // Filter pills
+  document.getElementById('filter-bar').addEventListener('click', e => {
+    const pill = e.target.closest('.pill');
+    if (!pill) return;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    activeCategory = pill.dataset.cat;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Search
+  let debounce;
+  document.getElementById('global-search').addEventListener('input', e => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => {
+      searchQuery = e.target.value;
+      renderAll();
+    }, 220);
+  });
+
+  // Modal close
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Scroll-to-top & progress bar
+  const scrollBtn = document.getElementById('scrolltop');
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = `${(scrolled / docHeight) * 100}%`;
+    scrollBtn.classList.toggle('visible', scrolled > 400);
+  });
+  scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // Counter animation
+  animateCounter('stat-methods', 0, 100, 1200);
+}
+
+function animateCounter(id, start, end, duration) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let startTime = null;
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    el.textContent = Math.floor(progress * (end - start) + start);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+// ============================================================
+// BOOT
+// ============================================================
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

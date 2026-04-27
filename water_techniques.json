@@ -1,0 +1,184 @@
+{
+  "categories": [
+    {
+      "id": "harvesting",
+      "icon": "🌧️",
+      "title": "Rainwater Harvesting",
+      "color": "#4A90D9",
+      "methods": [
+        { "id": 1, "title": "Rooftop Rainwater Collection", "desc": "Collect rain via gutters into storage tanks for household use, reducing mains water dependency.", "tags": ["household", "low-cost"] },
+        { "id": 2, "title": "Rain Barrels & Cisterns", "desc": "Simple barrel systems placed under downspouts to store runoff for garden irrigation.", "tags": ["garden", "DIY"] },
+        { "id": 3, "title": "Underground Rainwater Tanks", "desc": "Buried polyethylene or concrete tanks that store large volumes with minimal evaporation.", "tags": ["large-scale", "storage"] },
+        { "id": 4, "title": "Permeable Pavement Infiltration", "desc": "Porous surfaces allow rain to percolate into the ground, recharging aquifers naturally.", "tags": ["urban", "infrastructure"] },
+        { "id": 5, "title": "Green Roof Systems", "desc": "Vegetated roof layers retain rainfall, reducing runoff and insulating buildings.", "tags": ["urban", "building"] },
+        { "id": 6, "title": "Fog Collection Nets", "desc": "Mesh nets capture fog droplets in arid highlands, yielding potable water daily.", "tags": ["arid", "innovative"] },
+        { "id": 7, "title": "Contour Bunding / Earth Bunds", "desc": "Low earthen ridges on slopes that slow runoff and allow infiltration into farmland.", "tags": ["agriculture", "rural"] },
+        { "id": 8, "title": "Check Dams", "desc": "Small barriers in streams slow water flow, increasing soil moisture and groundwater recharge.", "tags": ["watershed", "rural"] },
+        { "id": 9, "title": "Johads (Traditional Ponds)", "desc": "Ancient Indian earthen reservoirs that collect and store rainwater for community use.", "tags": ["traditional", "community"] },
+        { "id": 10, "title": "Kund (Stepped Wells)", "desc": "Funnel-shaped underground cisterns in Rajasthan that harvest rainwater across wide catchments.", "tags": ["traditional", "India"] }
+      ]
+    },
+    {
+      "id": "irrigation",
+      "icon": "🌱",
+      "title": "Efficient Irrigation",
+      "color": "#5BAD6F",
+      "methods": [
+        { "id": 11, "title": "Drip Irrigation", "desc": "Delivers water directly to plant roots via emitters, cutting waste by up to 70% vs flooding.", "tags": ["agriculture", "high-efficiency"] },
+        { "id": 12, "title": "Subsurface Drip Irrigation", "desc": "Buried drip lines deliver water underground, eliminating surface evaporation entirely.", "tags": ["agriculture", "advanced"] },
+        { "id": 13, "title": "Micro-Sprinklers", "desc": "Low-volume sprinklers cover small areas with precision, ideal for orchards and nurseries.", "tags": ["horticulture", "precision"] },
+        { "id": 14, "title": "Sprinkler Scheduling by ET", "desc": "Adjust watering based on Evapotranspiration data to only replace what crops actually lose.", "tags": ["smart", "data-driven"] },
+        { "id": 15, "title": "Surge Irrigation", "desc": "Intermittent flooding in pulses improves water distribution uniformity in furrow systems.", "tags": ["agriculture", "low-cost"] },
+        { "id": 16, "title": "Deficit Irrigation", "desc": "Intentionally applying less than full crop water needs at non-critical growth stages saves water with minimal yield loss.", "tags": ["strategy", "agri"] },
+        { "id": 17, "title": "Alternate Furrow Irrigation", "desc": "Irrigating every other furrow reduces application by 40-50% with acceptable yield outcomes.", "tags": ["agri", "technique"] },
+        { "id": 18, "title": "Laser Land Levelling", "desc": "GPS-guided graders create perfectly flat fields, ensuring uniform water distribution and reducing tail-end waste.", "tags": ["technology", "agri"] },
+        { "id": 19, "title": "Night-Time Irrigation", "desc": "Watering at night slashes evaporation losses compared to midday irrigation.", "tags": ["timing", "simple"] },
+        { "id": 20, "title": "Soil Moisture Sensors", "desc": "IoT sensors measure soil water content and trigger irrigation only when needed.", "tags": ["smart", "IoT"] }
+      ]
+    },
+    {
+      "id": "reuse",
+      "icon": "♻️",
+      "title": "Water Reuse & Recycling",
+      "color": "#E07B3F",
+      "methods": [
+        { "id": 21, "title": "Greywater Recycling", "desc": "Reuse sink, shower and laundry water for toilet flushing and garden irrigation.", "tags": ["household", "reuse"] },
+        { "id": 22, "title": "Constructed Wetlands", "desc": "Engineered marsh systems treat wastewater naturally using plants and microbes for reuse.", "tags": ["nature-based", "treatment"] },
+        { "id": 23, "title": "Aquifer Storage & Recovery (ASR)", "desc": "Inject treated water underground during wet seasons and pump it back during droughts.", "tags": ["storage", "groundwater"] },
+        { "id": 24, "title": "Wastewater Treatment & Reuse", "desc": "Treat municipal sewage to tertiary level for irrigation, industrial, or potable reuse.", "tags": ["municipal", "large-scale"] },
+        { "id": 25, "title": "Industrial Water Recycling", "desc": "Closed-loop systems in factories reuse process water multiple times before disposal.", "tags": ["industry", "zero-waste"] },
+        { "id": 26, "title": "Cooling Tower Water Recirculation", "desc": "Recirculate cooling water in HVAC and power plants instead of once-through use.", "tags": ["industry", "energy"] },
+        { "id": 27, "title": "Car Wash Water Recycling", "desc": "Reclaim and filter wash water on-site, reducing consumption by 60-75%.", "tags": ["commercial", "urban"] },
+        { "id": 28, "title": "Swimming Pool Water Reuse", "desc": "Backwash filter water and evaporative topup water re-directed to landscaping.", "tags": ["household", "recreation"] },
+        { "id": 29, "title": "Toilet-to-Tap (Indirect Potable Reuse)", "desc": "Advanced purified wastewater blended into drinking reservoirs after extensive treatment.", "tags": ["advanced", "urban"] },
+        { "id": 30, "title": "Air Conditioner Condensate Recovery", "desc": "Collect condensate dripping from AC units — a surprising source of distilled water.", "tags": ["building", "easy"] }
+      ]
+    },
+    {
+      "id": "conservation",
+      "icon": "🏠",
+      "title": "Household Conservation",
+      "color": "#9B6BB5",
+      "methods": [
+        { "id": 31, "title": "Low-Flow Showerheads", "desc": "Replace standard showerheads with 6–8 L/min models to halve shower water use.", "tags": ["household", "retrofit"] },
+        { "id": 32, "title": "Dual-Flush Toilets", "desc": "Choose 3L/6L flush options for liquid vs solid waste, saving thousands of litres yearly.", "tags": ["household", "plumbing"] },
+        { "id": 33, "title": "Faucet Aerators", "desc": "Screw-on mesh devices mix air into water flow, maintaining pressure while cutting volume.", "tags": ["household", "cheap"] },
+        { "id": 34, "title": "Leak Detection & Repair", "desc": "A 1mm drip wastes 3,000 litres/month — regular checks and prompt repairs are vital.", "tags": ["maintenance", "critical"] },
+        { "id": 35, "title": "Rainwater-Fed Washing Machines", "desc": "Connect rainwater tanks to laundry appliances for non-potable wash cycles.", "tags": ["household", "system"] },
+        { "id": 36, "title": "Full-Load Washing Only", "desc": "Run dishwashers and washing machines only when full to maximise per-item water efficiency.", "tags": ["behaviour", "easy"] },
+        { "id": 37, "title": "Cold-Start Dishwashers", "desc": "Connect dishwashers to hot water inlet to avoid flushing cold pipe water down the drain.", "tags": ["plumbing", "household"] },
+        { "id": 38, "title": "Shorter Showers Timer", "desc": "A 4-minute shower uses 40L vs 10 minutes at 100L — timer awareness changes habits.", "tags": ["behaviour", "free"] },
+        { "id": 39, "title": "Bucket Shower Method", "desc": "Use a 10-15L bucket instead of shower flow — practised traditionally across Asia and Africa.", "tags": ["traditional", "behaviour"] },
+        { "id": 40, "title": "Toilet Tank Displacement", "desc": "Place a filled bottle in toilet cistern to reduce flush volume without hardware change.", "tags": ["DIY", "zero-cost"] }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "icon": "🌾",
+      "title": "Agricultural Techniques",
+      "color": "#C4A840",
+      "methods": [
+        { "id": 41, "title": "Mulching", "desc": "Apply straw, bark or plastic mulch around crops to reduce soil evaporation by 30-50%.", "tags": ["soil", "simple"] },
+        { "id": 42, "title": "Conservation Tillage / No-Till", "desc": "Minimize soil disturbance to retain moisture, organic matter and reduce irrigation needs.", "tags": ["soil", "carbon"] },
+        { "id": 43, "title": "Crop Rotation", "desc": "Alternate deep- and shallow-rooted crops to improve soil structure and water retention.", "tags": ["agri", "soil-health"] },
+        { "id": 44, "title": "Cover Cropping", "desc": "Plant legumes or grasses off-season to protect soil, fix nitrogen and retain moisture.", "tags": ["soil", "agri"] },
+        { "id": 45, "title": "Drought-Tolerant Varieties", "desc": "Select crop cultivars bred for water-use efficiency under low-rainfall conditions.", "tags": ["seed", "breeding"] },
+        { "id": 46, "title": "Agroforestry", "desc": "Integrate trees with crops to reduce wind, shade soil, and improve watershed function.", "tags": ["system", "biodiversity"] },
+        { "id": 47, "title": "Raised Bed Gardening", "desc": "Contained beds concentrate water at the root zone, reducing waste by up to 50%.", "tags": ["garden", "urban"] },
+        { "id": 48, "title": "Terrace Farming", "desc": "Step-cut hillside terraces slow runoff, allow infiltration, and prevent erosion.", "tags": ["hillside", "traditional"] },
+        { "id": 49, "title": "Water Harvesting Micro-Catchments", "desc": "Small earthwork depressions channel runoff onto individual plants or trees.", "tags": ["arid", "small-scale"] },
+        { "id": 50, "title": "Precision Agriculture (VRI)", "desc": "Variable-Rate Irrigation applies water differentially across a field based on mapped soil variability.", "tags": ["technology", "precision"] }
+      ]
+    },
+    {
+      "id": "urban",
+      "icon": "🏙️",
+      "title": "Urban Water Management",
+      "color": "#3AADAF",
+      "methods": [
+        { "id": 51, "title": "Sponge City Design", "desc": "Urban planning philosophy combining green roofs, parks and permeable surfaces to absorb stormwater.", "tags": ["urban-planning", "China"] },
+        { "id": 52, "title": "Bioswales", "desc": "Vegetated drainage channels slow, filter and infiltrate stormwater runoff in streetscapes.", "tags": ["urban", "nature-based"] },
+        { "id": 53, "title": "Urban Wetland Restoration", "desc": "Restore degraded wetlands within city boundaries to retain stormwater and recharge aquifers.", "tags": ["restoration", "biodiversity"] },
+        { "id": 54, "title": "Smart Water Metering", "desc": "Digital meters transmit real-time consumption data, enabling rapid leak detection and user feedback.", "tags": ["smart-city", "data"] },
+        { "id": 55, "title": "Water Pressure Management", "desc": "Reduce distribution pressure in pipes during low-demand periods to cut leakage rates by 20-30%.", "tags": ["infrastructure", "utility"] },
+        { "id": 56, "title": "Tiered Water Pricing", "desc": "Charge progressively higher rates for higher consumption to incentivise conservation behaviour.", "tags": ["policy", "economics"] },
+        { "id": 57, "title": "Dual Plumbing Systems", "desc": "Separate potable and non-potable supply pipes in buildings to allow reclaimed water use.", "tags": ["building", "infrastructure"] },
+        { "id": 58, "title": "Urban Food Forests", "desc": "Layered edible landscapes retain stormwater and produce food with minimal irrigation.", "tags": ["urban", "food"] },
+        { "id": 59, "title": "Rain Gardens", "desc": "Shallow planted depressions that capture roof and road runoff, filtering pollutants naturally.", "tags": ["garden", "urban"] },
+        { "id": 60, "title": "Green Corridors & Urban Forests", "desc": "Tree canopy reduces surface temperature, lowers ET demand, and improves local hydrology.", "tags": ["urban", "climate"] }
+      ]
+    },
+    {
+      "id": "industrial",
+      "icon": "🏭",
+      "title": "Industrial & Commercial",
+      "color": "#D95B5B",
+      "methods": [
+        { "id": 61, "title": "Water Audits", "desc": "Systematic assessment of all water inputs and outputs to identify savings opportunities.", "tags": ["management", "first-step"] },
+        { "id": 62, "title": "Dry Cooling Systems", "desc": "Air-cooled industrial processes replace water-cooled ones to eliminate cooling water use.", "tags": ["industry", "energy"] },
+        { "id": 63, "title": "Waterless Dyeing (CO₂ Dyeing)", "desc": "Supercritical CO₂ replaces water in textile dyeing, saving 50L of water per kg of fabric.", "tags": ["textile", "innovation"] },
+        { "id": 64, "title": "Closed-Loop Cooling Towers", "desc": "Sealed circuits prevent evaporation losses in industrial cooling applications.", "tags": ["industry", "closed-loop"] },
+        { "id": 65, "title": "Condensate Return Systems", "desc": "Recover steam condensate in industrial boilers and return it as hot feedwater.", "tags": ["industry", "energy"] },
+        { "id": 66, "title": "Water-Efficient Cleaning Systems", "desc": "High-pressure low-volume cleaners use 80% less water than conventional hose washing.", "tags": ["commercial", "equipment"] },
+        { "id": 67, "title": "Waterless Urinals", "desc": "Chemical or mechanical trap systems eliminate flush water entirely in commercial restrooms.", "tags": ["commercial", "plumbing"] },
+        { "id": 68, "title": "Beer Brewery Water Reduction", "desc": "Modern breweries achieve below 3L water per litre of beer through process optimisation.", "tags": ["food-industry", "benchmark"] },
+        { "id": 69, "title": "Membrane Bioreactors (MBR)", "desc": "Combine biological treatment with ultrafiltration for high-quality effluent suitable for reuse.", "tags": ["treatment", "advanced"] },
+        { "id": 70, "title": "Zero Liquid Discharge (ZLD)", "desc": "Industrial systems that recover all wastewater, leaving only dry solid waste behind.", "tags": ["industry", "advanced"] }
+      ]
+    },
+    {
+      "id": "nature",
+      "icon": "🌿",
+      "title": "Nature-Based Solutions",
+      "color": "#6A9E5E",
+      "methods": [
+        { "id": 71, "title": "Watershed Restoration", "desc": "Revegetate degraded catchments to restore natural water retention and baseflow.", "tags": ["ecosystem", "large-scale"] },
+        { "id": 72, "title": "Mangrove & Riparian Planting", "desc": "Coastal and riverbank vegetation stabilises banks, reduces evaporation, and filters runoff.", "tags": ["coastal", "biodiversity"] },
+        { "id": 73, "title": "Beaver Dam Analogues", "desc": "Mimic beaver dams in streams to raise water tables and create wetland habitat.", "tags": ["rewilding", "innovative"] },
+        { "id": 74, "title": "Soil Carbon Enhancement", "desc": "Increase organic matter in soil by 1% to hold an extra 170,000 litres of water per hectare.", "tags": ["soil", "carbon"] },
+        { "id": 75, "title": "Grassland Water Banking", "desc": "Healthy native grasslands act as living sponges, absorbing rainfall slowly into deep aquifers.", "tags": ["grassland", "infiltration"] },
+        { "id": 76, "title": "Indigenous Water Management", "desc": "Traditional practices like Australia's firestick farming maintained landscape water cycles for millennia.", "tags": ["indigenous", "traditional"] },
+        { "id": 77, "title": "Desert Dewpond Construction", "desc": "Ancient saucer-shaped ponds insulated with straw condense overnight dew for livestock water.", "tags": ["traditional", "dew"] },
+        { "id": 78, "title": "Wadi Management", "desc": "Manage ephemeral desert streambeds to maximise infiltration during rare flood events.", "tags": ["arid", "MENA"] },
+        { "id": 79, "title": "Forest Sponge Effect Restoration", "desc": "Restore old-growth forests whose deep root systems and litter layers store vast water volumes.", "tags": ["forest", "restoration"] },
+        { "id": 80, "title": "Seawater Intrusion Barriers (Green)", "desc": "Coastal freshwater injection barriers using reclaimed water prevent saline aquifer contamination.", "tags": ["coastal", "groundwater"] }
+      ]
+    },
+    {
+      "id": "technology",
+      "icon": "⚙️",
+      "title": "Technology & Innovation",
+      "color": "#6B7FC4",
+      "methods": [
+        { "id": 81, "title": "Atmospheric Water Generation", "desc": "Machines that extract drinking water from humid air using refrigeration or desiccants.", "tags": ["technology", "off-grid"] },
+        { "id": 82, "title": "Solar Desalination", "desc": "Solar-powered reverse osmosis converts seawater to fresh water for coastal communities.", "tags": ["energy", "coastal"] },
+        { "id": 83, "title": "Nanofiltration Membranes", "desc": "Advanced membranes remove contaminants at nanoscale, enabling brackish water reuse.", "tags": ["membrane", "advanced"] },
+        { "id": 84, "title": "Forward Osmosis", "desc": "Uses draw solution osmotic pressure instead of pump pressure — far more energy-efficient than RO.", "tags": ["membrane", "research"] },
+        { "id": 85, "title": "AI-Driven Demand Forecasting", "desc": "Machine learning predicts daily water demand to optimise reservoir releases and reduce waste.", "tags": ["AI", "utility"] },
+        { "id": 86, "title": "Digital Twin Water Networks", "desc": "Virtual models of city water systems simulate leaks and pressure scenarios in real time.", "tags": ["digital", "smart-city"] },
+        { "id": 87, "title": "Satellite Soil Moisture Monitoring", "desc": "Remote sensing data guides irrigation scheduling at basin scale without ground sensors.", "tags": ["satellite", "agri"] },
+        { "id": 88, "title": "Blockchain Water Rights Tracking", "desc": "Transparent ledgers for trading water entitlements reduce over-allocation in stressed basins.", "tags": ["policy", "blockchain"] },
+        { "id": 89, "title": "Acoustic Leak Detection", "desc": "Ground microphones identify pipe leaks by sound frequency without excavation.", "tags": ["infrastructure", "sensor"] },
+        { "id": 90, "title": "Hydrogel Soil Additives", "desc": "Super-absorbent polymer crystals in soil hold 200-400x their weight in water for plant uptake.", "tags": ["material", "agri"] }
+      ]
+    },
+    {
+      "id": "policy",
+      "icon": "📋",
+      "title": "Policy & Community",
+      "color": "#C47A8A",
+      "methods": [
+        { "id": 91, "title": "Water Footprint Labelling", "desc": "Product labels showing embedded water use empower consumers to choose water-wise options.", "tags": ["awareness", "consumer"] },
+        { "id": 92, "title": "Virtual Water Trade", "desc": "Countries import water-intensive goods rather than grow them locally, exporting virtual water savings.", "tags": ["trade", "global"] },
+        { "id": 93, "title": "Community Water Literacy Programs", "desc": "School and community education on the water cycle, scarcity and conservation behaviours.", "tags": ["education", "community"] },
+        { "id": 94, "title": "Water Sensitive Urban Design (WSUD)", "desc": "Australian planning framework that integrates water cycle management into urban development.", "tags": ["planning", "Australia"] },
+        { "id": 95, "title": "Integrated Water Resource Management (IWRM)", "desc": "Holistic framework coordinating water use across sectors within a catchment boundary.", "tags": ["governance", "framework"] },
+        { "id": 96, "title": "Xeriscape Landscaping Ordinances", "desc": "Municipal bylaws requiring drought-tolerant native planting in public and private landscapes.", "tags": ["policy", "landscaping"] },
+        { "id": 97, "title": "Water Banks / Trading Markets", "desc": "Formal markets allow water rights holders to sell unused allocations to highest-value users.", "tags": ["economics", "allocation"] },
+        { "id": 98, "title": "Green Infrastructure Incentives", "desc": "Government rebates for households installing rainwater tanks, greywater systems or permeable paving.", "tags": ["policy", "incentive"] },
+        { "id": 99, "title": "Transboundary Water Agreements", "desc": "International treaties governing shared rivers and lakes to prevent upstream over-extraction.", "tags": ["international", "governance"] },
+        { "id": 100, "title": "Water-Sensitive School Gardens", "desc": "Living laboratories in schools demonstrate mulching, composting, rainwater reuse and drip irrigation.", "tags": ["education", "youth"] }
+      ]
+    }
+  ]
+}
